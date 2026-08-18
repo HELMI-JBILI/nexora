@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./backend/.env
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+# Notes:
+# - Supabase (Postgres + Storage) and Resend are external managed services —
+#   they are not containerized here. Point backend/.env at your Supabase
+#   project and Resend account.
+# - For local development with hot-reload, prefer running
+#   `npm run dev` in backend/ and frontend/ directly instead of Docker.
