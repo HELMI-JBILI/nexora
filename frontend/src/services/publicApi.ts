@@ -70,15 +70,16 @@ export async function submitApplication(values: ApplicationFormValues) {
     formData.append("cv", values.cv);
   }
 
-  values.certificates.forEach((cert) => {
+    values.certificates.forEach((cert) => {
     if (cert.file) {
       formData.append("certificate_files", cert.file);
     }
   });
 
-  const { data } = await api.post("/applications", formData, {
-    headers: { "Content-Type": "multipart/form-data" },
-  });
+  const { data } = await api.post("/applications", formData);
 
-  return data.data as { applicationNumber: string; applicationId: string };
+  return data.data as {
+    applicationNumber: string;
+    applicationId: string;
+  };
 }
