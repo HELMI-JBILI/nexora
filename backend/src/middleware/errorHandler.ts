@@ -28,8 +28,9 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
     });
   }
 
-  // Unknown/unexpected error — never leak internals to the client
-  console.error("Unhandled error:", err);
+  // Unknown/unexpected error — logged in full server-side for debugging,
+  // but never leaked to the client beyond a generic message.
+  console.error(`Unhandled error on ${req.method} ${req.originalUrl}:`, err);
   return res.status(500).json({
     error: {
       message: "An unexpected error occurred. Please try again later.",

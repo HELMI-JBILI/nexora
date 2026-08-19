@@ -38,7 +38,7 @@ export function AdminSidebar() {
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-400 to-accent-500 font-display font-bold text-ink-950">
           N
         </span>
-        <span className="font-display font-semibold text-white">Nivzora</span>
+        <span className="font-display font-semibold text-white">Nexora</span>
       </div>
 
       <nav className="flex-1 px-3 py-6 space-y-1">

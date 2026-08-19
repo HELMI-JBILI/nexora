@@ -70,16 +70,23 @@ export async function submitApplication(values: ApplicationFormValues) {
     formData.append("cv", values.cv);
   }
 
-    values.certificates.forEach((cert) => {
+  // Certificates aren't required to have a file, so we can't rely on the
+  // uploaded file's position in certificate_files matching its position in
+  // the certificates array. Send an explicit parallel index map instead:
+  // certificate_file_indexes[i] = the index (into `certificates`) that the
+  // i-th uploaded certificate_files entry belongs to.
+  const certificateFileIndexes: number[] = [];
+  values.certificates.forEach((cert, certIndex) => {
     if (cert.file) {
       formData.append("certificate_files", cert.file);
+      certificateFileIndexes.push(certIndex);
     }
   });
+  formData.append("certificate_file_indexes", JSON.stringify(certificateFileIndexes));
 
-  const { data } = await api.post("/applications", formData);
+  const { data } = await api.post("/applications", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
 
-  return data.data as {
-    applicationNumber: string;
-    applicationId: string;
-  };
+  return data.data as { applicationNumber: string; applicationId: string };
 }

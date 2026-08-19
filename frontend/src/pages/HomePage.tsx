@@ -41,7 +41,7 @@ const PROCESS_STEPS = [
 const FAQS = [
   {
     q: "What language is the interview conducted in?",
-    a: "All interviews at Nivzora are conducted in English, regardless of the position.",
+    a: "All interviews at Nexora are conducted in English, regardless of the position.",
   },
   {
     q: "How long does the review process take?",
@@ -53,7 +53,7 @@ const FAQS = [
   },
   {
     q: "Is my information kept private?",
-    a: "Yes. Your CV and personal information are stored securely and are only accessible to authorized Nivzora recruiters.",
+    a: "Yes. Your CV and personal information are stored securely and are only accessible to authorized Nexora recruiters.",
   },
 ];
 
@@ -70,10 +70,10 @@ export function HomePage() {
               <Sparkles className="h-3.5 w-3.5 text-accent-400" /> Now hiring across engineering, security &amp; delivery
             </span>
             <h1 className="mt-6 font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white leading-[1.05]">
-              Build the Future <br /> with <span className="text-brand-400">Nivzora</span>
+              Build the Future <br /> with <span className="text-brand-400">Nexora</span>
             </h1>
             <p className="mt-6 text-lg text-white/60 max-w-xl leading-relaxed">
-              Nivzora is looking for talented people who want to build, secure, and manage the
+              Nexora is looking for talented people who want to build, secure, and manage the
               technology of tomorrow.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
@@ -96,12 +96,12 @@ export function HomePage() {
         <div className="pointer-events-none absolute top-40 -left-32 h-[360px] w-[360px] rounded-full bg-accent-500/10 blur-[120px]" />
       </section>
 
-      {/* About / Why Nivzora */}
+      {/* About / Why Nexora */}
       <section id="why" className="border-t border-white/5">
         <div className="mx-auto max-w-7xl px-6 py-20">
           <div className="grid md:grid-cols-3 gap-10">
             <div>
-              <h2 className="font-display text-3xl font-semibold text-white">Why Nivzora</h2>
+              <h2 className="font-display text-3xl font-semibold text-white">Why Nexora</h2>
               <p className="mt-4 text-white/50 leading-relaxed">
                 We're a technology company building the infrastructure, security, and products
                 that other teams rely on. We invest in the people who build it.

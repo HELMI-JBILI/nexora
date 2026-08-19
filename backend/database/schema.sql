@@ -1,5 +1,5 @@
 -- =====================================================================
--- NIVZORA Recruitment Platform — Database Schema (Supabase PostgreSQL)
+-- NEXORA Recruitment Platform — Database Schema (Supabase PostgreSQL)
 -- =====================================================================
 -- Run this in the Supabase SQL editor (or via `supabase db push`).
 -- Requires the pgcrypto extension for gen_random_uuid().
@@ -251,7 +251,14 @@ create trigger trg_interviews_updated_at before update on public.interviews
   for each row execute function public.set_updated_at();
 
 -- ---------------------------------------------------------------------
--- Application number sequence (per year): NVZ-2026-000123
+-- Application number sequence (per year): NEX-2026-0001
+--
+-- MIGRATION NOTE: this sequence/function previously generated numbers
+-- prefixed "NVZ-" with 6-digit padding. This migration only changes the
+-- prefix and padding for NEWLY generated numbers going forward — it does
+-- NOT rename the sequence object or touch existing application_number
+-- values already stored in the applications table, so no backfill/rename
+-- is required and no production data is broken.
 -- ---------------------------------------------------------------------
 create sequence if not exists public.application_number_seq;
 
@@ -262,7 +269,7 @@ declare
   yr text := to_char(now(), 'YYYY');
 begin
   next_val := nextval('public.application_number_seq');
-  return 'NVZ-' || yr || '-' || lpad(next_val::text, 6, '0');
+  return 'NEX-' || yr || '-' || lpad(next_val::text, 4, '0');
 end;
 $$ language plpgsql;
 
@@ -300,7 +307,7 @@ values
   'Software Developer',
   'software-developer',
   'Build and ship full-stack products across modern JavaScript, microservices, and cloud-native tooling.',
-  'Nivzora is looking for a Software Developer to design, build, and maintain full-stack applications across our product suite. You will work across the stack — from database schema to API to UI — in a team that values clean code and pragmatic engineering.',
+  'Nexora is looking for a Software Developer to design, build, and maintain full-stack applications across our product suite. You will work across the stack — from database schema to API to UI — in a team that values clean code and pragmatic engineering.',
   array['Design and implement REST APIs and microservices','Build responsive, accessible frontend interfaces','Write automated tests and maintain CI/CD pipelines','Participate in code review and architecture discussions','Debug and resolve production issues'],
   array['Full-Stack JavaScript','Docker','MongoDB','PostgreSQL','SQL','SQLite','Java','Software Testing','FastAPI','Microservices Architecture','REST APIs','Git','GitHub','Database Design','Authentication & Authorization','Clean Code'],
   array['Data Visualization','Basic DevOps','CI/CD'],
@@ -311,8 +318,8 @@ values
 (
   'Network & Cybersecurity Engineer',
   'network-cybersecurity-engineer',
-  'Secure and operate the infrastructure, networks, and systems that power Nivzora.',
-  'Nivzora is looking for a Network & Cybersecurity Engineer to design, secure, and monitor our infrastructure — from network architecture to application deployment and incident response.',
+  'Secure and operate the infrastructure, networks, and systems that power Nexora.',
+  'Nexora is looking for a Network & Cybersecurity Engineer to design, secure, and monitor our infrastructure — from network architecture to application deployment and incident response.',
   array['Administer and monitor network and server infrastructure','Implement and audit security controls and firewalls','Manage cloud deployments on Azure','Respond to and document security incidents','Maintain backup and disaster recovery procedures'],
   array['Network Administration','Network Security','Cybersecurity','Linux','Windows Server','TCP/IP','DNS','HTTP/HTTPS','Firewalls','VPN','Access Control','Application Security','Docker','Cloud Deployment','Microsoft Azure','Backup & Recovery'],
   array['Incident Monitoring','DevOps fundamentals','CI/CD'],
@@ -323,8 +330,8 @@ values
 (
   'Project Manager',
   'project-manager',
-  'Plan, coordinate, and deliver Nivzora projects from kickoff to launch.',
-  'Nivzora is looking for a Project Manager to lead cross-functional teams through planning, execution, and delivery, using Agile and Scrum practices to keep projects on time and on budget.',
+  'Plan, coordinate, and deliver Nexora projects from kickoff to launch.',
+  'Nexora is looking for a Project Manager to lead cross-functional teams through planning, execution, and delivery, using Agile and Scrum practices to keep projects on time and on budget.',
   array['Own project planning, scheduling, and budgeting','Coordinate cross-functional teams and stakeholders','Manage risk, scope, and quality throughout delivery','Run Agile/Scrum ceremonies and reporting','Document requirements and track project outcomes'],
   array['Project Management','Project Planning','Team Management','Risk Management','Resource Management','Agile','Scrum','Kanban','Stakeholder Management','Requirements Management','Time Management','English Communication'],
   array['PMP','CAPM','Scrum certification','Agile certification','English-language certification'],

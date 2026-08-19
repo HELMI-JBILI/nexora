@@ -43,7 +43,7 @@ export function createApp() {
   app.use(generalLimiter);
 
   app.get("/health", (_req, res) => {
-    res.json({ status: "ok", service: "nivzora-backend", timestamp: new Date().toISOString() });
+    res.json({ status: "ok", service: "nexora-backend", timestamp: new Date().toISOString() });
   });
 
   app.use("/api", publicRoutes);

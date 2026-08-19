@@ -14,7 +14,7 @@ const wrapper = (bodyHtml: string) => `
           <table width="560" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF;border-radius:12px;overflow:hidden;">
             <tr>
               <td style="background:linear-gradient(135deg,#0B1220 0%,#1E3A8A 100%);padding:28px 32px;">
-                <span style="color:#FFFFFF;font-size:22px;font-weight:700;letter-spacing:1px;">NIVZORA</span>
+                <span style="color:#FFFFFF;font-size:22px;font-weight:700;letter-spacing:1px;">NEXORA</span>
                 <div style="color:#9DB2E8;font-size:12px;letter-spacing:2px;margin-top:4px;">TECHNOLOGY. PEOPLE. FUTURE.</div>
               </td>
             </tr>
@@ -25,7 +25,7 @@ const wrapper = (bodyHtml: string) => `
             </tr>
             <tr>
               <td style="padding:20px 32px;background-color:#F3F4F6;color:#6B7280;font-size:12px;">
-                This is an automated message from Nivzora Recruitment. Please do not reply directly to this email unless a reply address is provided.
+                This is an automated message from Nexora Recruitment. Please do not reply directly to this email unless a reply address is provided.
               </td>
             </tr>
           </table>
@@ -37,10 +37,10 @@ const wrapper = (bodyHtml: string) => `
 
 export function applicationReceivedTemplate(p: BaseParams & { submissionDate: string }) {
   return {
-    subject: "Nivzora — Application Received",
+    subject: "Nexora — Application Received",
     html: wrapper(`
       <p>Dear ${p.candidateName},</p>
-      <p>Thank you for applying to <strong>${p.positionTitle}</strong> at Nivzora. We have successfully received your application.</p>
+      <p>Thank you for applying to <strong>${p.positionTitle}</strong> at Nexora. We have successfully received your application.</p>
       <p style="background:#F0F4FF;border-radius:8px;padding:16px;margin:20px 0;">
         <strong>Application Number:</strong> ${p.applicationNumber}<br/>
         <strong>Position:</strong> ${p.positionTitle}<br/>
@@ -48,15 +48,15 @@ export function applicationReceivedTemplate(p: BaseParams & { submissionDate: st
       </p>
       <p>Our recruitment team will carefully review your application. If you are shortlisted, you will be invited to an online interview conducted in English.</p>
       <p>The initial decision on your application will be sent to this email address.</p>
-      <p>Thank you for your interest in building the future with Nivzora.</p>
-      <p>— The Nivzora Recruitment Team</p>
+      <p>Thank you for your interest in building the future with Nexora.</p>
+      <p>— The Nexora Recruitment Team</p>
     `),
   };
 }
 
 export function interviewInvitedTemplate(p: BaseParams) {
   return {
-    subject: "Nivzora — Application Update",
+    subject: "Nexora — Application Update",
     html: wrapper(`
       <p>Dear ${p.candidateName},</p>
       <p>Congratulations — after reviewing your application for <strong>${p.positionTitle}</strong> (${p.applicationNumber}), we would like to invite you to the next stage of our recruitment process.</p>
@@ -65,21 +65,21 @@ export function interviewInvitedTemplate(p: BaseParams) {
       </p>
       <p>Our team will follow up separately with the interview date, time, and meeting link.</p>
       <p>We look forward to speaking with you.</p>
-      <p>— The Nivzora Recruitment Team</p>
+      <p>— The Nexora Recruitment Team</p>
     `),
   };
 }
 
 export function applicationRejectedTemplate(p: BaseParams) {
   return {
-    subject: "Nivzora — Application Update",
+    subject: "Nexora — Application Update",
     html: wrapper(`
       <p>Dear ${p.candidateName},</p>
-      <p>Thank you for your interest in the <strong>${p.positionTitle}</strong> position at Nivzora, and for the time you invested in your application (${p.applicationNumber}).</p>
+      <p>Thank you for your interest in the <strong>${p.positionTitle}</strong> position at Nexora, and for the time you invested in your application (${p.applicationNumber}).</p>
       <p>After careful review, we have decided not to move forward with your application at this time. This decision does not diminish your qualifications — we simply had a limited number of positions and a highly competitive pool of candidates.</p>
       <p>We encourage you to apply again for future opportunities that match your profile.</p>
       <p>We wish you all the best in your career.</p>
-      <p>— The Nivzora Recruitment Team</p>
+      <p>— The Nexora Recruitment Team</p>
     `),
   };
 }
@@ -88,7 +88,7 @@ export function interviewScheduledTemplate(
   p: BaseParams & { scheduledAt: string; meetingUrl?: string }
 ) {
   return {
-    subject: "Nivzora — Your Interview Is Scheduled",
+    subject: "Nexora — Your Interview Is Scheduled",
     html: wrapper(`
       <p>Dear ${p.candidateName},</p>
       <p>Your online interview for <strong>${p.positionTitle}</strong> (${p.applicationNumber}) has been scheduled.</p>
@@ -98,33 +98,33 @@ export function interviewScheduledTemplate(
         <br/><strong>Language:</strong> English
       </p>
       <p>Please join a few minutes early and ensure a stable internet connection.</p>
-      <p>— The Nivzora Recruitment Team</p>
+      <p>— The Nexora Recruitment Team</p>
     `),
   };
 }
 
 export function finalAcceptedTemplate(p: BaseParams) {
   return {
-    subject: "Nivzora — Congratulations! Offer Update",
+    subject: "Nexora — Congratulations! Offer Update",
     html: wrapper(`
       <p>Dear ${p.candidateName},</p>
-      <p>We are delighted to inform you that you have been selected to join Nivzora for the <strong>${p.positionTitle}</strong> position (${p.applicationNumber}).</p>
+      <p>We are delighted to inform you that you have been selected to join Nexora for the <strong>${p.positionTitle}</strong> position (${p.applicationNumber}).</p>
       <p>Our team will reach out shortly with next steps regarding your onboarding.</p>
-      <p>Welcome to Nivzora — we're excited to build the future with you.</p>
-      <p>— The Nivzora Recruitment Team</p>
+      <p>Welcome to Nexora — we're excited to build the future with you.</p>
+      <p>— The Nexora Recruitment Team</p>
     `),
   };
 }
 
 export function finalRejectedTemplate(p: BaseParams) {
   return {
-    subject: "Nivzora — Application Outcome",
+    subject: "Nexora — Application Outcome",
     html: wrapper(`
       <p>Dear ${p.candidateName},</p>
       <p>Thank you for completing the interview process for the <strong>${p.positionTitle}</strong> position (${p.applicationNumber}).</p>
       <p>After careful consideration, we have decided to move forward with another candidate for this role. This was a difficult decision given the strength of your interview.</p>
       <p>We encourage you to apply again in the future, and we wish you continued success in your career.</p>
-      <p>— The Nivzora Recruitment Team</p>
+      <p>— The Nexora Recruitment Team</p>
     `),
   };
 }

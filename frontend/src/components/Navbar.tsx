@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const NAV_LINKS = [
   { label: "Positions", href: "/#positions" },
-  { label: "Why Nivzora", href: "/#why" },
+  { label: "Why Nexora", href: "/#why" },
   { label: "Process", href: "/#process" },
   { label: "FAQ", href: "/#faq" },
 ];
@@ -20,7 +20,7 @@ export function Navbar() {
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-400 to-accent-500 font-display font-bold text-ink-950">
             N
           </span>
-          <span className="font-display text-lg font-semibold tracking-tight">NIVZORA</span>
+          <span className="font-display text-lg font-semibold tracking-tight">NEXORA</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 text-sm text-white/70">

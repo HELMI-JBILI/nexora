@@ -12,7 +12,7 @@ export function JobsPage() {
       <section className="mx-auto max-w-7xl px-6 py-20">
         <h1 className="font-display text-4xl font-semibold text-white">Open Positions</h1>
         <p className="mt-3 text-white/50 max-w-xl">
-          Explore current openings at Nivzora and find the role where you'll do your best work.
+          Explore current openings at Nexora and find the role where you'll do your best work.
         </p>
 
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

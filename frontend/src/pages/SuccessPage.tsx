@@ -20,7 +20,7 @@ export function SuccessPage() {
           Application Submitted Successfully
         </h1>
         <p className="mt-4 text-white/60">
-          Your application has been successfully received by Nivzora.
+          Your application has been successfully received by Nexora.
         </p>
 
         <div className="mt-8 inline-block rounded-xl border border-white/10 bg-ink-900/50 px-8 py-5">

@@ -1,7 +1,7 @@
 import { supabaseAdmin } from "../config/supabase";
 import { AppError } from "../utils/AppError";
 import { ApplicationInput } from "../validators/application.validator";
-import { uploadPrivateFile, getSignedUrl, CV_BUCKET, CERTIFICATES_BUCKET } from "./storage.service";
+import { uploadPrivateFile, removePrivateFiles, getSignedUrl, CV_BUCKET, CERTIFICATES_BUCKET } from "./storage.service";
 import { sendTrackedEmail } from "./email.service";
 import {
   applicationReceivedTemplate,
@@ -82,6 +82,12 @@ export async function submitApplication(
     throw new AppError(500, "Failed to save application. Please try again.");
   }
 
+  // Track every object we upload to Storage so that if any later step
+  // fails, we can delete them along with the application row — never
+  // leaving orphaned files behind in a private bucket.
+  const uploadedCvPaths: string[] = [];
+  const uploadedCertPaths: string[] = [];
+
   try {
     // 3. Upload CV to private bucket
     const cvPath = await uploadPrivateFile({
@@ -91,6 +97,7 @@ export async function submitApplication(
       buffer: cvFile.buffer,
       contentType: cvFile.mimetype,
     });
+    uploadedCvPaths.push(cvPath);
 
     await supabaseAdmin
       .from("applications")
@@ -107,6 +114,7 @@ export async function submitApplication(
         buffer: cf.file.buffer,
         contentType: cf.file.mimetype,
       });
+      uploadedCertPaths.push(certPath);
       certFilePaths.set(cf.index, certPath);
     }
 
@@ -164,8 +172,16 @@ export async function submitApplication(
 
     return { applicationNumber, applicationId: appRow.id };
   } catch (err) {
-    // Roll back the application row if any downstream step fails, so we
-    // never leave a broken/partial application in the database.
+    // Roll back everything if any downstream step fails: delete any files
+    // already uploaded to Storage, then the application row itself — so we
+    // never leave orphaned storage objects or a broken/partial application
+    // record behind.
+    if (uploadedCvPaths.length > 0) {
+      await removePrivateFiles(CV_BUCKET, uploadedCvPaths);
+    }
+    if (uploadedCertPaths.length > 0) {
+      await removePrivateFiles(CERTIFICATES_BUCKET, uploadedCertPaths);
+    }
     await supabaseAdmin.from("applications").delete().eq("id", appRow.id);
     throw err;
   }

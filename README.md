@@ -1,8 +1,8 @@
-# Nivzora — Recruitment Platform
+# Nexora — Recruitment Platform
 
 **Technology. People. Future.**
 
-A production-oriented, full-stack recruitment platform for Nivzora. Candidates browse open
+A production-oriented, full-stack recruitment platform for Nexora. Candidates browse open
 positions, submit multi-step applications with CV/certificate uploads, and receive automated
 email updates. Admins review applications, manage the interview pipeline, and track everything
 from a secure dashboard.
@@ -32,7 +32,7 @@ operation against real infrastructure once you provide credentials.
 - Searchable multi-select skills picker
 - Dynamic, repeatable Project and Certificate entries
 - Drag-and-drop CV upload (PDF only, size-limited, validated by MIME type + file signature)
-- Unique application number generation (`NVZ-2026-000123`)
+- Unique application number generation (`NEX-2026-0001`)
 - Automatic confirmation email on submission
 - Success page with the application number
 
@@ -59,7 +59,7 @@ operation against real infrastructure once you provide credentials.
 ## 3. Project Structure
 
 ```
-nivzora/
+nexora/
 ├── backend/
 │   ├── src/
 │   │   ├── controllers/   # request/response handling
@@ -114,7 +114,7 @@ nivzora/
    an admin:
    ```sql
    insert into public.users (id, email, role, full_name)
-   values ('<the-user-id-from-auth-users>', 'admin@nivzora.com', 'SUPER_ADMIN', 'Admin Name');
+   values ('<the-user-id-from-auth-users>', 'admin@nexora.com', 'SUPER_ADMIN', 'Admin Name');
    ```
 5. Go to **Project Settings → API** and copy:
    - `Project URL` → `SUPABASE_URL`
@@ -139,7 +139,7 @@ nivzora/
 3. Set in `backend/.env`:
    ```
    RESEND_API_KEY=re_xxxxxxxx
-   EMAIL_FROM=Nivzora Recruitment <noreply@yourdomain.com>
+   EMAIL_FROM=Nexora Recruitment <noreply@yourdomain.com>
    EMAIL_REPLY_TO=hr@yourdomain.com
    ```
    `EMAIL_FROM` must use a domain you've verified in Resend.

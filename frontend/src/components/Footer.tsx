@@ -10,7 +10,7 @@ export function Footer() {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-400 to-accent-500 font-display font-bold text-ink-950">
               N
             </span>
-            <span className="font-display text-lg font-semibold">NIVZORA</span>
+            <span className="font-display text-lg font-semibold">NEXORA</span>
           </div>
           <p className="mt-4 text-sm text-white/50 max-w-sm">
             Technology. People. Future. We build, secure, and manage the systems that power what
@@ -42,7 +42,7 @@ export function Footer() {
         <div>
           <h4 className="text-sm font-semibold text-white/80">Company</h4>
           <ul className="mt-4 space-y-2 text-sm text-white/50">
-            <li><a href="/#why" className="hover:text-white transition-colors">Why Nivzora</a></li>
+            <li><a href="/#why" className="hover:text-white transition-colors">Why Nexora</a></li>
             <li><Link to="/admin/login" className="hover:text-white transition-colors">Admin</Link></li>
             <li><a href="#" className="hover:text-white transition-colors">Privacy Notice</a></li>
           </ul>
@@ -51,7 +51,7 @@ export function Footer() {
 
       <div className="border-t border-white/5">
         <div className="mx-auto max-w-7xl px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-white/40">
-          <p>© {new Date().getFullYear()} Nivzora. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Nexora. All rights reserved.</p>
           <p>Candidate information is processed solely for recruitment purposes.</p>
         </div>
       </div>

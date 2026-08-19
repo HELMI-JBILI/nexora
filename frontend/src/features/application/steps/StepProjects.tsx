@@ -43,26 +43,26 @@ export function StepProjects({ form }: { form: UseFormReturn<ApplicationFormSche
                 htmlFor={`projects.${index}.name`}
                 error={errors.projects?.[index]?.name?.message}
               >
-                <TextInput {...register(`projects.${index}.name`)} error={!!errors.projects?.[index]?.name} />
+                <TextInput id={`projects.${index}.name`} {...register(`projects.${index}.name`)} error={!!errors.projects?.[index]?.name} />
               </FieldWrapper>
               <FieldWrapper label="Role" htmlFor={`projects.${index}.role`} optional>
-                <TextInput {...register(`projects.${index}.role`)} />
+                <TextInput id={`projects.${index}.role`} {...register(`projects.${index}.role`)} />
               </FieldWrapper>
             </div>
 
             <FieldWrapper label="Description" htmlFor={`projects.${index}.description`} optional>
-              <TextArea {...register(`projects.${index}.description`)} rows={3} />
+              <TextArea id={`projects.${index}.description`} {...register(`projects.${index}.description`)} rows={3} />
             </FieldWrapper>
 
             <div className="grid sm:grid-cols-3 gap-4">
               <FieldWrapper label="Technologies / Methodology" htmlFor={`projects.${index}.methodology`} optional>
-                <TextInput placeholder="e.g. Scrum, React" {...register(`projects.${index}.methodology`)} />
+                <TextInput id={`projects.${index}.methodology`} placeholder="e.g. Scrum, React" {...register(`projects.${index}.methodology`)} />
               </FieldWrapper>
               <FieldWrapper label="Duration" htmlFor={`projects.${index}.duration`} optional>
-                <TextInput placeholder="e.g. 6 months" {...register(`projects.${index}.duration`)} />
+                <TextInput id={`projects.${index}.duration`} placeholder="e.g. 6 months" {...register(`projects.${index}.duration`)} />
               </FieldWrapper>
               <FieldWrapper label="Team Size" htmlFor={`projects.${index}.team_size`} optional>
-                <TextInput type="number" min={1} {...register(`projects.${index}.team_size`)} />
+                <TextInput id={`projects.${index}.team_size`} type="number" min={1} {...register(`projects.${index}.team_size`)} />
               </FieldWrapper>
             </div>
 
@@ -72,7 +72,7 @@ export function StepProjects({ form }: { form: UseFormReturn<ApplicationFormSche
               optional
               error={errors.projects?.[index]?.project_url?.message}
             >
-              <TextInput placeholder="https://..." {...register(`projects.${index}.project_url`)} />
+              <TextInput id={`projects.${index}.project_url`} placeholder="https://..." {...register(`projects.${index}.project_url`)} />
             </FieldWrapper>
           </div>
         ))}

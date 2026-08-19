@@ -1,11 +1,17 @@
 import axios from "axios";
 
+// In local dev, Vite proxies "/api" straight to the backend (see vite.config.ts),
+// so no env var is needed. In production, set VITE_API_URL to the deployed
+// backend's base URL (e.g. https://nexora-backend.onrender.com/api) if the
+// frontend and backend are on different domains/services.
+const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
+
 export const api = axios.create({
-  baseURL: "https://nexora-p69l.onrender.com/api",
+  baseURL: API_BASE_URL,
   headers: { Accept: "application/json" },
 });
 
-const TOKEN_KEY = "nivzora_admin_token";
+const TOKEN_KEY = "nexora_admin_token";
 
 export function setAdminToken(token: string) {
   sessionStorage.setItem(TOKEN_KEY, token);

@@ -42,19 +42,19 @@ export function StepCertificates({ form }: { form: UseFormReturn<ApplicationForm
                 htmlFor={`certificates.${index}.name`}
                 error={errors.certificates?.[index]?.name?.message}
               >
-                <TextInput {...register(`certificates.${index}.name`)} error={!!errors.certificates?.[index]?.name} />
+                <TextInput id={`certificates.${index}.name`} {...register(`certificates.${index}.name`)} error={!!errors.certificates?.[index]?.name} />
               </FieldWrapper>
               <FieldWrapper label="Issuing Organization" htmlFor={`certificates.${index}.organization`} optional>
-                <TextInput {...register(`certificates.${index}.organization`)} />
+                <TextInput id={`certificates.${index}.organization`} {...register(`certificates.${index}.organization`)} />
               </FieldWrapper>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
               <FieldWrapper label="Date" htmlFor={`certificates.${index}.date`} optional>
-                <TextInput type="date" {...register(`certificates.${index}.date`)} />
+                <TextInput id={`certificates.${index}.date`} type="date" {...register(`certificates.${index}.date`)} />
               </FieldWrapper>
               <FieldWrapper label="Certificate URL" htmlFor={`certificates.${index}.url`} optional>
-                <TextInput placeholder="https://..." {...register(`certificates.${index}.url`)} />
+                <TextInput id={`certificates.${index}.url`} placeholder="https://..." {...register(`certificates.${index}.url`)} />
               </FieldWrapper>
             </div>
 
@@ -63,6 +63,7 @@ export function StepCertificates({ form }: { form: UseFormReturn<ApplicationForm
                 <Upload className="h-4 w-4" />
                 {certificates?.[index]?.file?.name ?? "Upload PDF, JPG, or PNG"}
                 <input
+                  id={`certificates.${index}.file`}
                   type="file"
                   accept=".pdf,.jpg,.jpeg,.png"
                   className="hidden"

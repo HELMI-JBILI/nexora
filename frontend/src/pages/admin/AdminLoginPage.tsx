@@ -38,7 +38,7 @@ export function AdminLoginPage() {
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-accent-500 font-display font-bold text-ink-950 text-lg">
             N
           </span>
-          <h1 className="mt-4 font-display text-xl font-semibold text-white">Nivzora Admin</h1>
+          <h1 className="mt-4 font-display text-xl font-semibold text-white">Nexora Admin</h1>
           <p className="mt-1 text-sm text-white/40">Sign in to manage applications</p>
         </div>
 

@@ -75,7 +75,7 @@ export function ApplicationFormPage() {
   return (
     <PublicLayout>
       <section className="mx-auto max-w-3xl px-6 py-16">
-        <h1 className="font-display text-3xl font-semibold text-white">Apply to Nivzora</h1>
+        <h1 className="font-display text-3xl font-semibold text-white">Apply to Nexora</h1>
         <p className="mt-2 text-white/50">Complete the steps below to submit your application.</p>
 
         <div className="mt-8">

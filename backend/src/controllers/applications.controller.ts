@@ -12,7 +12,7 @@ import { supabaseAdmin } from "../config/supabase";
  */
 function parseMultipartBody(body: Record<string, any>) {
   const parsed: Record<string, any> = { ...body };
-  for (const field of ["skill_ids", "projects", "certificates"]) {
+  for (const field of ["skill_ids", "projects", "certificates", "certificate_file_indexes"]) {
     if (typeof parsed[field] === "string") {
       try {
         parsed[field] = JSON.parse(parsed[field]);
@@ -43,11 +43,38 @@ export async function createApplication(req: Request, res: Response, next: NextF
     }
 
     const parsedBody = parseMultipartBody(req.body);
+    const rawIndexes = parsedBody.certificate_file_indexes;
+    delete parsedBody.certificate_file_indexes; // not part of the application schema
     const input = applicationSchema.parse(parsedBody);
 
-    // Certificates in the payload may reference an uploaded file by array index
-    // (frontend sends certificate_file_index alongside each certificate entry).
-    const certFileInputs = certificateFiles.map((file, index) => ({ index, file }));
+    // certificate_file_indexes[i] tells us which position in input.certificates
+    // the i-th uploaded certificate_files file belongs to. This is required
+    // because certificates without a file are omitted from certificate_files,
+    // so file array position alone cannot be trusted to match certificate
+    // array position once any certificate has no file.
+    let certIndexes: number[];
+    if (Array.isArray(rawIndexes)) {
+      certIndexes = rawIndexes.map(Number);
+    } else {
+      certIndexes = [];
+    }
+
+    if (certIndexes.length !== certificateFiles.length) {
+      throw new AppError(
+        400,
+        "Certificate file index mismatch: certificate_file_indexes must have exactly one entry per uploaded certificate file"
+      );
+    }
+    for (const idx of certIndexes) {
+      if (!Number.isInteger(idx) || idx < 0 || idx >= input.certificates.length) {
+        throw new AppError(400, "Certificate file index out of range");
+      }
+    }
+
+    const certFileInputs = certificateFiles.map((file, position) => ({
+      index: certIndexes[position],
+      file,
+    }));
 
     const result = await applicationsService.submitApplication(input, cvFile, certFileInputs);
 
